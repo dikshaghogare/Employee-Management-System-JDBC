@@ -66,15 +66,10 @@ Retrieve and display all employee records stored in the database.
 
 The application uses an external `db_info.properties` file to manage database connection details.
 
-The Java `Properties` class is used to read database configuration values such as:
-
-- Database Driver
-- Database URL
-- Database Name
-- Database Username
-- Database Password
-
-The configuration file is maintained separately from the Java source code, making database connection settings easier to manage without modifying the application code.
+- Create a file named `db_info.properties` in the **project root directory** in Eclipse IDE.
+- Store the database driver, URL, database name, username, and password in this file.
+- The Java `Properties` class is used to read these configuration values.
+- The configuration file is maintained separately from the Java source code.
 
 ## 🗄️ Database Setup
 
