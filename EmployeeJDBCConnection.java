@@ -1,20 +1,24 @@
 package com.practice.jdbc.task_1;
 
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.Properties;
 import java.util.Scanner;
 
 public class EmployeeJDBCConnection {
 
-	private static String databaseDriver = "com.mysql.cj.jdbc.Driver";
-	private static String databaseURL = "jdbc:mySQL://localhost:3306/";
-	private static String databaseName = "jdbc_practice";
-	private static String databaseUsername = "root";
-	private static String databasePassword = "Root";
+	private static String databaseDriver = null;
+	private static String databaseURL = null;
+	private static String databaseName = null;
+	private static String databaseUsername = null;
+	private static String databasePassword = null;
 
 	private static Connection connection = null;
 	private static Statement statement = null;
@@ -27,7 +31,40 @@ public class EmployeeJDBCConnection {
 
 	}
 	
+	public void readDatabaseFile() {
+		Properties properties=new Properties();
+		FileInputStream fileInputStream=null;
+		try {
+			fileInputStream=new FileInputStream("db_info.properties");
+			properties.load(fileInputStream);
+			databaseDriver=properties.getProperty("databaseDriver");
+			
+			databaseURL=properties.getProperty("databaseURL");
+			
+			databaseName=properties.getProperty("databaseName");
+			
+			databaseUsername=properties.getProperty("databaseUsername");
+			
+			databasePassword=properties.getProperty("databasePassword");
+			
+		}catch(FileNotFoundException e) {
+			System.out.println(e);
+		}catch(IOException e) {
+			System.out.println(e);
+		}finally {
+		    try {
+		        if (fileInputStream != null) {
+		            fileInputStream.close();
+		        }
+		    } catch (IOException e) {
+		        System.out.println(e);
+		    }
+		}
+		
+	}
+	
 	private void openConnection() {
+		readDatabaseFile();
 		try {
 			Class.forName(databaseDriver);
 			connection = DriverManager.getConnection(databaseURL + databaseName, databaseUsername, databasePassword);
@@ -107,8 +144,10 @@ public class EmployeeJDBCConnection {
 	
 	public void insertEmployeeData(Employee employee) {
 
+		sc.nextLine();
+		 
 	    System.out.println("Enter Name:");
-	    employee.setName(sc.next());
+	    employee.setName(sc.nextLine());
 
 	    System.out.println("Enter Age:");
 	    employee.setAge(sc.nextInt());
@@ -118,18 +157,22 @@ public class EmployeeJDBCConnection {
 
 	    System.out.println("Enter Employee ID:");
 	    employee.setEmployeeId(sc.nextInt());
+	    
+	    sc.nextLine();
 
 	    System.out.println("Enter Designation:");
-	    employee.setDesignation(sc.next());
+	    employee.setDesignation(sc.nextLine());
 
 	    System.out.println("Enter Salary:");
 	    employee.setSalary(sc.nextDouble());
 
 	    System.out.println("Enter Experience:");
 	    employee.setExperience(sc.nextInt());
+	    
+	    sc.nextLine();
 
 	    System.out.println("Enter Company Name:");
-	    employee.setCompanyName(sc.next());
+	    employee.setCompanyName(sc.nextLine());
 
 	    String query = "insert into employee values(?,?,?,?,?,?,?,?)";
 	    try {
@@ -176,6 +219,8 @@ public void updateEmployeeDataById(Employee employee) {
 
     System.out.println("Enter your choice:");
     int choice = sc.nextInt();
+    
+    sc.nextLine();
 
     String query = "";
     try {
@@ -187,7 +232,7 @@ public void updateEmployeeDataById(Employee employee) {
             preparedStatement = connection.prepareStatement(query);
             
             System.out.println("Enter New Name:");
-            employee.setName(sc.next());
+            employee.setName(sc.nextLine());
             preparedStatement.setString(1, employee.getName());
             break;
 
@@ -211,7 +256,7 @@ public void updateEmployeeDataById(Employee employee) {
             query = "update employee set designation=? where employee_id=?";
             preparedStatement = connection.prepareStatement(query);
             System.out.println("Enter New Designation:");
-            employee.setDesignation(sc.next());
+            employee.setDesignation(sc.nextLine());
             preparedStatement.setString(1, employee.getDesignation());
             break;
 
@@ -235,7 +280,7 @@ public void updateEmployeeDataById(Employee employee) {
             query = "update employee set company_name=? where employee_id=?";
             preparedStatement = connection.prepareStatement(query);
             System.out.println("Enter New Company Name:");
-            employee.setCompanyName(sc.next());
+            employee.setCompanyName(sc.nextLine());
             preparedStatement.setString(1, employee.getCompanyName());
             break;
 
