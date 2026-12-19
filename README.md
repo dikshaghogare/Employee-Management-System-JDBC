@@ -61,3 +61,6 @@ The Employee Management System is a database management project developed using 
 ## 👩‍💻 Author
 
 **Diksha Ghogare**
+
+## 📌 Project Type
+Core Java Project
