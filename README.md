@@ -105,3 +105,7 @@ CREATE TABLE employee (
 
 
 **Diksha Ghogare**
+
+## 📌 Project Type
+
+Core Java Project
