@@ -233,54 +233,67 @@ public void updateEmployeeDataById(Employee employee) {
             
             System.out.println("Enter New Name:");
             employee.setName(sc.nextLine());
+            
             preparedStatement.setString(1, employee.getName());
             break;
 
         case 2:
             query = "update employee set age=? where employee_id=?";
             preparedStatement = connection.prepareStatement(query);
+            
             System.out.println("Enter New Age:");
             employee.setAge(sc.nextInt());
+            
             preparedStatement.setInt(1, employee.getAge());
             break;
 
         case 3:
             query = "update employee set gender=? where employee_id=?";
             preparedStatement = connection.prepareStatement(query);
+            
             System.out.println("Enter New Gender:");
             employee.setGender(sc.next());
+            
             preparedStatement.setString(1, employee.getGender());
             break;
 
         case 4:
             query = "update employee set designation=? where employee_id=?";
             preparedStatement = connection.prepareStatement(query);
+            
             System.out.println("Enter New Designation:");
             employee.setDesignation(sc.nextLine());
+            
             preparedStatement.setString(1, employee.getDesignation());
             break;
 
         case 5:
             query = "update employee set salary=? where employee_id=?";
             preparedStatement = connection.prepareStatement(query);
+            
             System.out.println("Enter New Salary:");
             employee.setSalary(sc.nextDouble());
+            
             preparedStatement.setDouble(1, employee.getSalary());
             break;
 
         case 6:
             query = "update employee set experience=? where employee_id=?";
             preparedStatement = connection.prepareStatement(query);
+            
             System.out.println("Enter New Experience:");
             employee.setExperience(sc.nextInt());
+            
             preparedStatement.setInt(1, employee.getExperience());
             break;
 
         case 7:
             query = "update employee set company_name=? where employee_id=?";
             preparedStatement = connection.prepareStatement(query);
+            
             System.out.println("Enter New Company Name:");
             employee.setCompanyName(sc.nextLine());
+            
             preparedStatement.setString(1, employee.getCompanyName());
             break;
 
@@ -291,6 +304,7 @@ public void updateEmployeeDataById(Employee employee) {
 
         preparedStatement.setInt(2, id);
         int row = preparedStatement.executeUpdate();
+        
         if (row > 0) {
             System.out.println("Employee record updated successfully...");
         } else {
